@@ -1,0 +1,19 @@
+gitignore
+# данные и секреты
+data/
+secretkeys.py
+
+# ноутбуки
+.ipynb_checkpoints/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
