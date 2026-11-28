@@ -41,5 +41,10 @@ VS Code (Jupyter + Python), kernel — локальный `.venv`.
 ### Docker
 1. Положить `.env` в корень проекта.
 2. `docker compose up --build`.
-3. Результат: `artifacts/model.pkl`, код завершения 0.
+3. Результат: `artifacts/model.pkl`, код завершения 0, затем стартует api на http://localhost:8000.
+
+###  FastAPI API
+1. app.py. Загрузка Pipeline из /app/out/model.pkl при старте через lifespan, без обучения.
+2. Dockerfile.api это отдельный образ python:3.11-slim + uvicorn.
+3. compose.yaml это сервис api, порт 8000:8000, тот же volume ./artifacts:/app/out, depends_on: train: condition: service_completed_successfully.
 ```
