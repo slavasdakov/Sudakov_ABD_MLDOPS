@@ -14,3 +14,17 @@ services:
       S3_KEY:        ${S3_KEY:-prepared/train.csv}
     volumes:
       - ./artifacts:/app/out
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: mlops-api:latest
+    container_name: mlops-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/out
+    depends_on:
+      train:
+        condition: service_completed_successfully
