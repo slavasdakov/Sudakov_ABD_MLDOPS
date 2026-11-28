@@ -48,7 +48,7 @@ VS Code (Jupyter + Python), kernel — локальный `.venv`.
 2. Dockerfile.api это отдельный образ python:3.11-slim + uvicorn.
 3. compose.yaml это сервис api, порт 8000:8000, тот же volume ./artifacts:/app/out, depends_on: train: condition: service_completed_successfully.
 
-## Тесты
-```bash
-pytest
+## CI
+GitHub Actions (`.github/workflows/tests.yml`): на push и pull_request в `master` ставит Python 3.11 и зависимости, запускает `pytest`. Без Docker, S3 и полного обучения.
 ```
+
