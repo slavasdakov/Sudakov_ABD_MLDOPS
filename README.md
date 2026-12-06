@@ -50,5 +50,11 @@ VS Code (Jupyter + Python), kernel — локальный `.venv`.
 
 ## CI
 GitHub Actions (`.github/workflows/tests.yml`): на push и pull_request в `master` ставит Python 3.11 и зависимости, запускает `pytest`. Без Docker, S3 и полного обучения.
+
+## MLflow + NLP
+`03_mlflow.ipynb`: 4 запуска (baseline OHE vs TF-IDF), логирование params/metrics/model, сравнение через `mlflow.search_runs()`.
+
+## Streamlit
+`streamlit run streamlit_app.py`: загрузка CSV с предсказаниями, статистики, гистограмма и boxplot, сравнение базовой и новой выборок.
 ```
 
