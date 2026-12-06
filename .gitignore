@@ -16,4 +16,6 @@ venv/
 # os / editor
 .DS_Store
 Thumbs.db
-.vscode/
+.vscode/mlruns/
+mlflow.db
+mlruns/
